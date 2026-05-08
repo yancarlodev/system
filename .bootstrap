@@ -1,0 +1,10 @@
+#!/bin/bash
+
+#setup AUR
+pacman -S --needed git base-devel && git clone https://aur.archlinux.org/yay.git yay && cd yay && makepkg -si
+
+#setup ly
+sudo pacman -S ly
+
+sudo systemctl enable ly@tty1.service
+sudo systemctl disable getty@tty1.service
